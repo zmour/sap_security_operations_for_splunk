@@ -1,0 +1,452 @@
+<dashboard version="2" theme="dark">
+    <label>Sources</label>
+    <description>What arrives from SAP, for the last 7 days. An empty line means that a source is not connected yet.</description>
+    <definition><![CDATA[
+{
+  "title": "Sources",
+  "description": "What arrives from SAP, for the last 7 days. An empty line means that a source is not connected yet.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/access_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/access",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/interfaces_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/interfaces",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/health_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/health",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/sources_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/icons/app_layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Sources\nWhat arrives from SAP, for the last 7 days. An empty line means that a source is not connected yet.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Source type": {
+            "width": 200
+          },
+          "Use": {
+            "width": 280
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "cover"
+      },
+      "title": "Coverage",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Receiving",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Late",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Silent",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Missing",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Receiving",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Late",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Silent",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Missing",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Source type": {
+            "width": 200
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "silent"
+      },
+      "title": "Hosts that went silent",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "Late",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Silent",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "Late",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Silent",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "src": {
+      "type": "ds.search",
+      "name": "src",
+      "options": {
+        "query": "| tstats count as n max(_time) as last where `sap_index` sourcetype=sap:* earliest=-7d by sourcetype host\n| eval minutes=round((now()-last)/60), status=case(minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\")",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "cover": {
+      "type": "ds.chain",
+      "name": "cover",
+      "options": {
+        "extend": "src",
+        "query": "| stats sum(n) as n dc(host) as hosts max(last) as last min(minutes) as minutes by sourcetype\n| append\n    [| makeresults\n    | eval sourcetype=split(\"sap:sal,sap:hana:audit,sap:icm:http,sap:router,sap:btp:audit,sap:cpi:message,sap:monitor:process,sap:monitor:workprocess,sap:monitor:queue,sap:monitor:lock\",\",\")\n    | mvexpand sourcetype\n    | eval n=0, hosts=0\n    | table sourcetype n hosts ]\n| stats max(n) as n max(hosts) as hosts max(last) as last max(minutes) as minutes by sourcetype\n| eval status=case(n=0,\"Missing\",minutes>1440,\"Silent\",minutes>240,\"Late\",true(),\"Receiving\"), use=case(sourcetype=\"sap:sal\",\"Logons, transactions, changes\",sourcetype=\"sap:hana:audit\",\"Database audit\",sourcetype=\"sap:icm:http\",\"Web requests\",sourcetype=\"sap:router\",\"External access\",sourcetype=\"sap:btp:audit\",\"BTP audit\",sourcetype=\"sap:cpi:message\",\"Integration flows\",true(),\"Health of the instances\")\n| sort 0 sourcetype\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status sourcetype use n hosts last minutes\n| rename status AS \"Status\", sourcetype AS \"Source type\", use AS \"Use\", n AS \"Events\", hosts AS \"Hosts\", last AS \"Last\", minutes AS \"Silent for (min)\""
+      }
+    },
+    "silent": {
+      "type": "ds.chain",
+      "name": "silent",
+      "options": {
+        "extend": "src",
+        "query": "| where status!=\"Receiving\"\n| sort 200 - minutes\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status host sourcetype n last minutes\n| rename status AS \"Status\", host AS \"Host\", sourcetype AS \"Source type\", n AS \"Events\", last AS \"Last\", minutes AS \"Silent for (min)\""
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {}
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 944,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 667,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 793,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 330
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 510,
+          "w": 1400,
+          "h": 400
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

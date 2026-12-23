@@ -1,0 +1,57 @@
+tcode,tcode_use,tcode_risk
+SU01,User maintenance,high
+SU10,Mass user maintenance,high
+PFCG,Role maintenance,high
+SU02,Profile maintenance,high
+SU03,Authorization maintenance,high
+SM19,Audit configuration,high
+RSAU_CONFIG,Audit configuration,high
+SM18,Audit log deletion,high
+RSAU_ADMIN,Audit log administration,high
+SM59,RFC destinations,high
+SE16,Table browser,high
+SE16N,Table browser,high
+SE16H,Table browser,high
+SM30,Table maintenance,high
+SM31,Table maintenance,high
+SE11,Data dictionary,medium
+SE37,Function modules,high
+SE38,Program editor,high
+SE80,Object navigator,high
+SE24,Class builder,high
+SA38,Report start,medium
+SM49,Operating system commands,high
+SM69,Operating system commands,high
+AL11,Server files,high
+CG3Y,File download from the server,high
+CG3Z,File upload to the server,high
+STMS,Transports,high
+SE01,Transport organizer,high
+SE06,System change option,high
+SCC4,Client settings,high
+SCC5,Client deletion,high
+RZ10,Profile parameters,high
+RZ11,Profile parameters,high
+SICF,Web services,high
+DBACOCKPIT,Database administration,high
+DB02,Database administration,medium
+SM01,Transaction locks,high
+STRUST,Certificates,high
+SNRO,Number ranges,medium
+SM36,Background jobs,medium
+SM37,Background jobs,medium
+SM12,Locks,medium
+SM13,Updates,medium
+SM50,Work processes,medium
+ST01,System trace,medium
+ST05,SQL trace,medium
+XK02,Supplier change,high
+FK02,Supplier change,high
+BP,Business partner,medium
+FI01,Bank master data,high
+FI02,Bank master data,high
+F110,Automatic payments,high
+PA30,Personnel master data,high
+PC00_M99_CIPE,Payroll posting,high
+OB52,Posting periods,high
+FB08,Document reversal,medium

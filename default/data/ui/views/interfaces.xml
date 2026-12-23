@@ -1,0 +1,618 @@
+<dashboard version="2" theme="dark">
+    <label>Interfaces</label>
+    <description>Integration flows, web requests and SAProuter: what goes in, what goes out, what fails.</description>
+    <definition><![CDATA[
+{
+  "title": "Interfaces",
+  "description": "Integration flows, web requests and SAProuter: what goes in, what goes out, what fails.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/access_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/access",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/interfaces_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/interfaces",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/health_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/health",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/icons/app_flow.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Interfaces\nIntegration flows, web requests and SAProuter: what goes in, what goes out, what fails.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.line",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColorsByField": {
+          "COMPLETED": "#53A051",
+          "FAILED": "#DC4E41",
+          "RETRY": "#F8BE34",
+          "ESCALATED": "#F1813F"
+        }
+      },
+      "dataSources": {
+        "primary": "cpi_t"
+      },
+      "title": "Integration flow messages"
+    },
+    "viz_12": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "2xx": "#53A051",
+          "3xx": "#0070F2",
+          "4xx": "#F8BE34",
+          "5xx": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "icm_t"
+      },
+      "title": "Web requests by result"
+    },
+    "viz_13": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Status": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Status\") | matchValue(bg_status)",
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(fg_status)"
+          },
+          "Flow": {
+            "width": 170
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "flows"
+      },
+      "title": "Integration flows",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_status": [
+          {
+            "match": "OK",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "Watch",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Failing",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_status": [
+          {
+            "match": "OK",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Watch",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Failing",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_14": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "rowBackgroundColors": "> table | seriesByName(\"Result\") | matchValue(bg_result)",
+            "rowColors": "> table | seriesByName(\"Result\") | matchValue(fg_result)"
+          },
+          "Uri path": {
+            "width": 210
+          },
+          "Status": {
+            "width": 100
+          },
+          "Source": {
+            "width": 130
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "web"
+      },
+      "title": "Web services that attackers look for",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_result": [
+          {
+            "match": "Answered",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Refused",
+            "value": "#2C5E2B"
+          }
+        ],
+        "fg_result": [
+          {
+            "match": "Answered",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Refused",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_15": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Source": {
+            "width": 130
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "router"
+      },
+      "title": "Connections refused by SAProuter",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "cpi": {
+      "type": "ds.search",
+      "name": "cpi",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:cpi:message\n| stats count as n sum(eval(if(Status=\"FAILED\" OR Status=\"ESCALATED\",1,0))) as failed max(_time) as last by IntegrationFlowName Sender Receiver",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "cpi_t": {
+      "type": "ds.search",
+      "name": "cpi_t",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:cpi:message\n| timechart count by Status",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "icm_t": {
+      "type": "ds.search",
+      "name": "icm_t",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:icm:http\n| eval result=case(status<300,\"2xx\",status<400,\"3xx\",status<500,\"4xx\",true(),\"5xx\")\n| timechart count by result",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "flows": {
+      "type": "ds.chain",
+      "name": "flows",
+      "options": {
+        "extend": "cpi",
+        "query": "| eval success=round(100*(n-failed)/n,1), flow=IntegrationFlowName, status=case(failed=0,\"OK\",success>=95,\"Watch\",true(),\"Failing\")\n| sort 100 success\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table status flow Sender Receiver n failed success last\n| rename status AS \"Status\", flow AS \"Flow\", Sender AS \"Sender\", Receiver AS \"Receiver\", n AS \"Events\", failed AS \"Failed\", success AS \"Success\", last AS \"Last\""
+      }
+    },
+    "web": {
+      "type": "ds.search",
+      "name": "web",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:icm:http\n| where match(uri_path,\"(?i)^/(developmentserver/metadatauploader|ctc/|irj/[^/]+[.]jsp|invoker/|sap/bc/soap/rfc|sap/bc/webrfc|sap/bc/xrfc|sap/public/info)\")\n| stats count as n max(_time) as last by uri_path status src dest\n| eval result=if(status<400,\"Answered\",\"Refused\")\n| sort 100 result, - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table result uri_path status src dest n last\n| rename result AS \"Result\", uri_path AS \"Uri path\", status AS \"Status\", src AS \"Source\", dest AS \"System\", n AS \"Events\", last AS \"Last\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "router": {
+      "type": "ds.search",
+      "name": "router",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:router router_action=\"PERM DENIED\"\n| stats count as n dc(dest_name) as targets values(dest_service) as service max(_time) as last by src dest\n| sort 100 - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval service=mvjoin(service,\", \")\n| table src dest n targets service last\n| rename src AS \"Source\", dest AS \"System\", n AS \"Events\", targets AS \"Targets\", service AS \"Service\", last AS \"Last\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1198,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 667,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 793,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 695,
+          "h": 290
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 695,
+          "h": 290
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 470,
+          "w": 690,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 470,
+          "w": 700,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 864,
+          "w": 1400,
+          "h": 300
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

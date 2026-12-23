@@ -1,0 +1,530 @@
+<dashboard version="2" theme="dark">
+    <label>Changes</label>
+    <description>Users, roles, settings: in ABAP, in the HANA database and in SAP BTP.</description>
+    <definition><![CDATA[
+{
+  "title": "Changes",
+  "description": "Users, roles, settings: in ABAP, in the HANA database and in SAP BTP.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/access_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/access",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/changes_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/interfaces_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/interfaces",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/health_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/health",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/icons/app_swap.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Changes\nUsers, roles, settings: in ABAP, in the HANA database and in SAP BTP.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "created": "#53A051",
+          "modified": "#0070F2",
+          "deleted": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "layers"
+      },
+      "title": "Changes by layer"
+    },
+    "viz_12": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0070F2"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "who"
+      },
+      "title": "Who changes the most"
+    },
+    "viz_13": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Last": {
+            "width": 142
+          },
+          "Layer": {
+            "rowBackgroundColors": "> table | seriesByName(\"Layer\") | matchValue(bg_layer)",
+            "rowColors": "> table | seriesByName(\"Layer\") | matchValue(fg_layer)"
+          },
+          "Severity": {
+            "width": 100,
+            "rowBackgroundColors": "> table | seriesByName(\"Severity\") | matchValue(bg_severity)",
+            "rowColors": "> table | seriesByName(\"Severity\") | matchValue(fg_severity)"
+          },
+          "Event": {
+            "width": 300
+          },
+          "Object": {
+            "width": 150
+          },
+          "Object category": {
+            "width": 150
+          },
+          "Source": {
+            "width": 130
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Changes",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_layer": [
+          {
+            "match": "ABAP",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "HANA",
+            "value": "#5B2A66"
+          },
+          {
+            "match": "BTP",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_layer": [
+          {
+            "match": "ABAP",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "HANA",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "BTP",
+            "value": "#FFFFFF"
+          }
+        ],
+        "bg_severity": [
+          {
+            "match": "critical",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "high",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "medium",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "low",
+            "value": "#1E4A66"
+          },
+          {
+            "match": "informational",
+            "value": "#3A414D"
+          }
+        ],
+        "fg_severity": [
+          {
+            "match": "critical",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "high",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "medium",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "low",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "informational",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`sap_index` sourcetype IN (sap:sal, sap:hana:audit, sap:btp:audit) event_class=change\n| eval layer=case(sourcetype=\"sap:sal\",\"ABAP\",sourcetype=\"sap:hana:audit\",\"HANA\",true(),\"BTP\"), signature=coalesce(vendor_action,signature)\n| fillnull value=\"-\" user src object object_category severity action signature dest\n| stats count as n max(_time) as last by layer user src dest signature action object_category object severity",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "layers": {
+      "type": "ds.chain",
+      "name": "layers",
+      "options": {
+        "extend": "base",
+        "query": "| chart sum(n) over layer by action"
+      }
+    },
+    "who": {
+      "type": "ds.chain",
+      "name": "who",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(n) as changes by user\n| sort 10 - changes\n| table user changes"
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| sort 500 - last\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval obj=object\n| table last layer severity signature user obj object_category src dest n\n| rename last AS \"Last\", layer AS \"Layer\", severity AS \"Severity\", signature AS \"Event\", user AS \"User\", obj AS \"Object\", object_category AS \"Object category\", src AS \"Source\", dest AS \"System\", n AS \"Events\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-7d@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1034,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 667,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 793,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 695,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 695,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 1400,
+          "h": 520
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

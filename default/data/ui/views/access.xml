@@ -1,0 +1,651 @@
+<dashboard version="2" theme="dark">
+    <label>Access</label>
+    <description>Who uses critical transactions, standard users and sensitive tables, and from where.</description>
+    <definition><![CDATA[
+{
+  "title": "Access",
+  "description": "Who uses critical transactions, standard users and sensitive tables, and from where.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/access_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/access",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/interfaces_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/interfaces",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/health_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/health",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/sap_security_operations_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/sap_security_operations_for_splunk/icons/app_user.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Access\nWho uses critical transactions, standard users and sensitive tables, and from where.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0070F2"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "top_tc"
+      },
+      "title": "Critical transactions the most used"
+    },
+    "viz_12": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#F1813F"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "top_us"
+      },
+      "title": "Users with the most different critical transactions"
+    },
+    "viz_13": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Transaction": {
+            "width": 120
+          },
+          "Use": {
+            "width": 160
+          },
+          "Risk": {
+            "rowBackgroundColors": "> table | seriesByName(\"Risk\") | matchValue(bg_tcode_risk)",
+            "rowColors": "> table | seriesByName(\"Risk\") | matchValue(fg_tcode_risk)"
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "tc_list"
+      },
+      "title": "Critical transactions",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_tcode_risk": [
+          {
+            "match": "high",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "medium",
+            "value": "#7A5F1C"
+          }
+        ],
+        "fg_tcode_risk": [
+          {
+            "match": "high",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "medium",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_14": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Source": {
+            "width": 130
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "spray"
+      },
+      "title": "Sources that fail with several users",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_15": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Action": {
+            "rowBackgroundColors": "> table | seriesByName(\"Action\") | matchValue(bg_action)",
+            "rowColors": "> table | seriesByName(\"Action\") | matchValue(fg_action)"
+          },
+          "Source": {
+            "width": 130
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "std"
+      },
+      "title": "Logons with the standard users",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_action": [
+          {
+            "match": "success",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "failure",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_action": [
+          {
+            "match": "success",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "failure",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    },
+    "viz_16": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Object": {
+            "width": 150
+          },
+          "Content": {
+            "width": 150
+          },
+          "Last": {
+            "width": 142
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "tables"
+      },
+      "title": "Direct access to sensitive tables",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "tc": {
+      "type": "ds.search",
+      "name": "tc",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:sal message_id IN (AU3, AU4)\n| lookup sap_critical_tcodes tcode OUTPUT tcode_use tcode_risk\n| where isnotnull(tcode_risk)\n| stats count as n max(_time) as last by user tcode tcode_use tcode_risk dest",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "top_tc": {
+      "type": "ds.chain",
+      "name": "top_tc",
+      "options": {
+        "extend": "tc",
+        "query": "| stats sum(n) as starts by tcode\n| sort 12 - starts\n| table tcode starts"
+      }
+    },
+    "top_us": {
+      "type": "ds.chain",
+      "name": "top_us",
+      "options": {
+        "extend": "tc",
+        "query": "| stats dc(tcode) as transactions by user\n| sort 12 - transactions\n| table user transactions"
+      }
+    },
+    "tc_list": {
+      "type": "ds.chain",
+      "name": "tc_list",
+      "options": {
+        "extend": "tc",
+        "query": "| sort 300 tcode_risk, - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table user tcode tcode_use tcode_risk dest n last\n| rename user AS \"User\", tcode AS \"Transaction\", tcode_use AS \"Use\", tcode_risk AS \"Risk\", dest AS \"System\", n AS \"Events\", last AS \"Last\""
+      }
+    },
+    "spray": {
+      "type": "ds.search",
+      "name": "spray",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:sal message_id IN (AU2, AU6, AUM)\n| stats dc(user) as users count as n max(_time) as last values(dest) as dest by src\n| sort 100 - users\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval dest=mvjoin(dest,\", \")\n| table src users n dest last\n| rename src AS \"Source\", users AS \"Users\", n AS \"Events\", dest AS \"System\", last AS \"Last\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "std": {
+      "type": "ds.search",
+      "name": "std",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:sal message_id IN (AU1, AU2, AU5, AU6)\n| where in(user,\"SAP*\",\"DDIC\",\"EARLYWATCH\",\"TMSADM\",\"SAPCPIC\")\n| stats count as n max(_time) as last by user action src dest client\n| sort 100 - last\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table user action src dest client n last\n| rename user AS \"User\", action AS \"Action\", src AS \"Source\", dest AS \"System\", client AS \"Client\", n AS \"Events\", last AS \"Last\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "tables": {
+      "type": "ds.search",
+      "name": "tables",
+      "options": {
+        "query": "`sap_index` sourcetype=sap:sal message_id=DU9\n| lookup sap_sensitive_tables table_name AS object OUTPUT table_content\n| where isnotnull(table_content)\n| stats count as n max(_time) as last by user object table_content dest\n| sort 100 - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval obj=object\n| table user obj table_content dest n last\n| rename user AS \"User\", obj AS \"Object\", table_content AS \"Content\", dest AS \"System\", n AS \"Events\", last AS \"Last\"",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-24h@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-24h@h"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1248,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 143,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 549,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 667,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 793,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 695,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 695,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 500,
+          "w": 690,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 500,
+          "w": 700,
+          "h": 380
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 894,
+          "w": 690,
+          "h": 320
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 894,
+          "w": 700,
+          "h": 320
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

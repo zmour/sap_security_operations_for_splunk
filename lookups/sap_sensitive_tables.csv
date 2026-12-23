@@ -1,0 +1,26 @@
+table_name,table_content
+USR02,Password hashes
+USH02,Password hashes
+USRPWDHISTORY,Password hashes
+RFCDES,RFC destinations
+RSECTAB,Secure storage
+LFBK,Supplier bank details
+KNBK,Customer bank details
+BNKA,Bank master data
+BUT0BK,Business partner bank details
+REGUH,Payments
+REGUP,Payments
+PAYR,Checks
+PA0002,Personal data
+PA0008,Salaries
+PA0009,Employee bank details
+PA0015,Additional payments
+PA0105,Employee contact data
+VCNUM,Payment cards
+CCARDEC,Payment cards
+FPLTC,Payment cards
+BSEGC,Payment cards
+UST04,User profiles
+AGR_USERS,Role assignments
+T000,Clients
+TPFID,Profile parameters

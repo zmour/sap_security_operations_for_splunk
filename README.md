@@ -33,3 +33,17 @@ The searches look in these indexes. Change the macro in Settings, Advanced searc
 ## License
 
 Apache-2.0. Bundled libraries keep their own license.
+
+## Screenshots
+
+The values are samples.
+
+![Overview](.github/screenshots/1_overview.png)
+
+![Access](.github/screenshots/2_access.png)
+
+![Changes](.github/screenshots/3_changes.png)
+
+![Health](.github/screenshots/4_health.png)
+
+![Interfaces](.github/screenshots/5_interfaces.png)
